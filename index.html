@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>我的演唱歌庫</title>
+  <link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap" rel="stylesheet">
+  <style>
+    :root,[data-theme="light"]{--text-xs:clamp(.75rem,.7rem + .25vw,.875rem);--text-sm:clamp(.875rem,.8rem + .35vw,1rem);--text-base:clamp(1rem,.95rem + .25vw,1.125rem);--text-lg:clamp(1.125rem,1rem + .75vw,1.5rem);--text-xl:clamp(1.5rem,1.2rem + 1.25vw,2.2rem);--space-1:.25rem;--space-2:.5rem;--space-3:.75rem;--space-4:1rem;--space-5:1.25rem;--space-6:1.5rem;--space-8:2rem;--space-10:2.5rem;--space-12:3rem;--color-bg:#f7f6f2;--color-surface:#f9f8f5;--color-surface-2:#fbfbf9;--color-surface-offset:#f1ede8;--color-border:#d4d1ca;--color-text:#28251d;--color-text-muted:#726f67;--color-text-faint:#9e9a92;--color-text-inverse:#f9f8f4;--color-primary:#01696f;--color-primary-hover:#0c4e54;--color-primary-highlight:#cedcd8;--color-success:#437a22;--color-warning:#964219;--radius-sm:.5rem;--radius-md:.8rem;--radius-lg:1.1rem;--radius-full:999px;--shadow-sm:0 1px 2px oklch(0.2 0.01 80 / 0.06);--shadow-md:0 10px 28px oklch(0.2 0.01 80 / 0.08);--font-body:'Satoshi','Inter',sans-serif;--transition:180ms cubic-bezier(.16,1,.3,1)}
+    [data-theme="dark"]{--color-bg:#171614;--color-surface:#1c1b19;--color-surface-2:#201f1d;--color-surface-offset:#23211f;--color-border:#393836;--color-text:#e2e0dc;--color-text-muted:#b7b2ab;--color-text-faint:#7f7b73;--color-text-inverse:#171614;--color-primary:#4f98a3;--color-primary-hover:#63aab5;--color-primary-highlight:#313b3b;--color-success:#77b155;--color-warning:#d9976a;--shadow-sm:0 1px 2px oklch(0 0 0 / .2);--shadow-md:0 12px 30px oklch(0 0 0 / .35)}
+    *{box-sizing:border-box} html{-webkit-font-smoothing:antialiased;scroll-behavior:smooth} body{margin:0;font-family:var(--font-body);font-size:var(--text-base);color:var(--color-text);background:linear-gradient(180deg,var(--color-bg),var(--color-surface-offset));min-height:100dvh} button,input,select,textarea{font:inherit;color:inherit} button{cursor:pointer;border:none} a{color:inherit;text-decoration:none} .shell{max-width:1200px;margin:0 auto;padding:var(--space-4)} .topbar{display:flex;justify-content:space-between;align-items:center;gap:var(--space-4);margin-bottom:var(--space-6)} .brand{display:flex;align-items:center;gap:var(--space-3)} .logo{width:42px;height:42px;border-radius:14px;background:linear-gradient(135deg,var(--color-primary),color-mix(in oklab,var(--color-primary) 55%,white));color:white;display:grid;place-items:center;box-shadow:var(--shadow-md)} .brand h1{margin:0;font-size:var(--text-xl);line-height:1.1} .brand p{margin:0;color:var(--color-text-muted);font-size:var(--text-sm)} .actions{display:flex;flex-wrap:wrap;gap:var(--space-2)} .btn{min-height:44px;padding:.72rem 1rem;border-radius:var(--radius-full);background:var(--color-surface);border:1px solid color-mix(in oklab,var(--color-text) 12%,transparent);transition:transform var(--transition),background var(--transition),border-color var(--transition)} .btn:hover{transform:translateY(-1px)} .btn-primary{background:var(--color-primary);color:var(--color-text-inverse);border-color:transparent} .btn-primary:hover{background:var(--color-primary-hover)} .layout{display:grid;grid-template-columns:340px 1fr;gap:var(--space-4)} .panel,.card{background:color-mix(in oklab,var(--color-surface) 88%,transparent);backdrop-filter:blur(12px);border:1px solid color-mix(in oklab,var(--color-text) 10%,transparent);border-radius:var(--radius-lg);box-shadow:var(--shadow-sm)} .panel{padding:var(--space-4);position:sticky;top:var(--space-4);height:fit-content} .section-title{margin:0 0 var(--space-3);font-size:var(--text-lg)} .muted{color:var(--color-text-muted)} .form-grid{display:grid;gap:var(--space-3)} .field label{display:block;margin-bottom:.45rem;font-size:var(--text-sm);font-weight:600} .field input,.field select,.field textarea{width:100%;min-height:44px;padding:.75rem .9rem;border-radius:var(--radius-md);border:1px solid var(--color-border);background:var(--color-surface-2)} .field textarea{min-height:88px;resize:vertical} .hint{font-size:var(--text-xs);color:var(--color-text-muted);margin-top:.35rem} .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--space-3);margin-bottom:var(--space-4)} .stat{padding:var(--space-4)} .stat strong{display:block;font-size:var(--text-xl);margin-bottom:.2rem} .toolbar{display:grid;grid-template-columns:1.4fr repeat(5,minmax(0,.75fr));gap:var(--space-3);margin-bottom:var(--space-4)} .catalog{display:grid;gap:var(--space-3)} .song{padding:var(--space-4);display:grid;gap:var(--space-3)} .song-head{display:flex;justify-content:space-between;gap:var(--space-3);align-items:start} .song h3{margin:0;font-size:var(--text-lg)} .song p{margin:0} .chips{display:flex;flex-wrap:wrap;gap:.5rem} .chip{display:inline-flex;align-items:center;min-height:32px;padding:.35rem .7rem;border-radius:var(--radius-full);background:var(--color-primary-highlight);color:var(--color-primary-hover);font-size:var(--text-xs);font-weight:700;letter-spacing:.02em} .chip.lang-en{background:color-mix(in oklab,var(--color-warning) 16%,var(--color-surface));color:var(--color-warning)} .chip.lang-zh{background:color-mix(in oklab,var(--color-success) 16%,var(--color-surface));color:var(--color-success)} .song-actions{display:flex;flex-wrap:wrap;gap:var(--space-2)} .mini{min-height:40px;padding:.55rem .9rem;font-size:var(--text-sm)} .empty{text-align:center;padding:var(--space-10) var(--space-4)} .badge-star{font-size:var(--text-xs);color:var(--color-text-muted)} .footer-note{margin-top:var(--space-4);font-size:var(--text-xs);color:var(--color-text-muted);line-height:1.55} .hidden{display:none!important} .lyric-box{padding:var(--space-3);border-radius:var(--radius-md);background:var(--color-surface-offset);border:1px solid color-mix(in oklab,var(--color-text) 8%,transparent);white-space:pre-wrap;line-height:1.65} .bottom-bar{display:none} .subgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-3)}
+    @media (max-width:1024px){.layout{grid-template-columns:1fr}.panel{position:static}.toolbar,.stats,.subgrid{grid-template-columns:1fr}.song-head{flex-direction:column}}
+    @media (max-width:640px){.shell{padding:var(--space-3)}.topbar{align-items:flex-start;flex-direction:column}.actions{width:100%}.actions .btn,.actions label.btn{flex:1}.panel{margin-bottom:var(--space-3)}.song-actions a,.song-actions button{flex:1}.bottom-bar{display:flex;position:sticky;bottom:0;left:0;right:0;z-index:20;gap:var(--space-2);padding:var(--space-3);background:color-mix(in oklab,var(--color-bg) 88%,transparent);backdrop-filter:blur(12px);border-top:1px solid color-mix(in oklab,var(--color-text) 10%,transparent)}.bottom-bar .btn{flex:1}}
+  </style>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <meta name="theme-color" content="#01696f">
+  <link rel="apple-touch-icon" href="./assets/icon-192.png">
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="logo" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6v9.5a2.5 2.5 0 1 1-1.8-2.4"/><path d="M8 7l8-2v8.5a2.5 2.5 0 1 1-1.8-2.4"/></svg></div>
+        <div>
+          <h1>我的演唱歌庫</h1>
+          <p>分類揀歌、直去 YouTube、手機都方便開</p>
+        </div>
+      </div>
+      <div class="actions">
+        <button class="btn" type="button" data-theme-toggle aria-label="切換深淺色">🌙</button>
+        <button class="btn" type="button" id="exportBtn">匯出 JSON</button>
+        <label class="btn" for="importFile">匯入 JSON</label>
+        <input id="importFile" type="file" accept="application/json" class="hidden" />
+      </div>
+    </header>
+
+    <main class="layout">
+      <aside class="panel" id="formPanel">
+        <section>
+          <h2 class="section-title">新增 / 編輯歌曲</h2>
+          <form id="songForm" class="form-grid">
+            <div class="field"><label for="title">歌名</label><input id="title" name="title" required placeholder="例如：李香蘭" /></div>
+            <div class="field"><label for="artist">原唱 / 歌手</label><input id="artist" name="artist" placeholder="例如：張學友" /></div>
+            <div class="subgrid">
+              <div class="field"><label for="language">語言</label><select id="language" name="language"><option value="廣東話">廣東話</option><option value="普通話">普通話</option><option value="英文">英文</option><option value="日文">日文</option><option value="其他">其他</option></select></div>
+              <div class="field"><label for="difficulty">難度</label><select id="difficulty" name="difficulty"><option value="1">1 星 - 容易</option><option value="2">2 星 - 較易</option><option value="3" selected>3 星 - 中等</option><option value="4">4 星 - 較難</option><option value="5">5 星 - 挑戰</option></select></div>
+            </div>
+            <div class="subgrid">
+              <div class="field"><label for="era">年代</label><select id="era" name="era"><option value="未分類">未分類</option><option value="70-80年代">70-80年代</option><option value="90年代">90年代</option><option value="2000後">2000後</option><option value="近年">近年</option></select></div>
+              <div class="field"><label for="mood">風格 / 氣氛</label><select id="mood" name="mood"><option value="未分類">未分類</option><option value="抒情">抒情</option><option value="快歌">快歌</option><option value="經典">經典</option><option value="懷舊">懷舊</option><option value="勵志">勵志</option><option value="深情">深情</option><option value="合唱">合唱</option></select></div>
+            </div>
+            <div class="subgrid">
+              <div class="field"><label for="occasion">適合場合</label><select id="occasion" name="occasion"><option value="未分類">未分類</option><option value="演出">演出</option><option value="比賽">比賽</option><option value="聚會">聚會</option><option value="教學">教學</option><option value="暖場">暖場</option><option value="壓軸">壓軸</option></select></div>
+              <div class="field"><label for="vocal">音域 / 唱感</label><select id="vocal" name="vocal"><option value="未分類">未分類</option><option value="低音較舒服">低音較舒服</option><option value="中音穩陣">中音穩陣</option><option value="高音挑戰">高音挑戰</option><option value="爆發力">爆發力</option><option value="細膩感情">細膩感情</option></select></div>
+            </div>
+            <div class="field"><label for="tags">自訂標籤</label><input id="tags" name="tags" placeholder="例如：男聲, 開場歌, 易記詞" /><div class="hint">用逗號分隔，可再自訂分類。</div></div>
+            <div class="field"><label for="youtube">YouTube 連結</label><input id="youtube" name="youtube" type="url" placeholder="可直接貼片段或伴奏網址" /><div class="hint">如果未有連結，系統都可以一鍵去 YouTube 搜尋歌名 + 伴奏。</div></div>
+            <div class="field"><label for="lyricsNote">歌詞筆記 / 重點句</label><textarea id="lyricsNote" name="lyricsNote" placeholder="可手動貼上你常用歌詞片段、提詞重點、或副歌開頭"></textarea><div class="hint">完整歌詞通常受版權保護，建議只儲存你自己整理的提詞筆記或已獲授權內容。</div></div>
+            <div class="field"><label for="notes">演唱備註</label><textarea id="notes" name="notes" placeholder="例如：降半度更舒服、第二段容易走音、適合晚宴開場"></textarea></div>
+            <button class="btn btn-primary" type="submit">加入歌庫</button>
+          </form>
+        </section>
+        <div class="footer-note">已加強手機版操作，匯出後可放上 GitHub Pages，手機用瀏覽器直接開。完整自動抓歌詞我暫時無直接加入，因為歌詞一般受版權保護，而且大多數合法服務都需要授權或 API 金鑰。</div>
+      </aside>
+
+      <section>
+        <div class="stats">
+          <div class="card stat"><span class="muted">歌曲總數</span><strong id="countAll">0</strong><span class="badge-star">已記錄曲目</span></div>
+          <div class="card stat"><span class="muted">目前篩選</span><strong id="countFiltered">0</strong><span class="badge-star">快速揀歌</span></div>
+          <div class="card stat"><span class="muted">最多語言</span><strong id="topLanguage">-</strong><span class="badge-star">自動統計</span></div>
+          <div class="card stat"><span class="muted">最常風格</span><strong id="topMood">-</strong><span class="badge-star">表演取向</span></div>
+        </div>
+
+        <div class="card" style="padding: var(--space-4); margin-bottom: var(--space-4);">
+          <h2 class="section-title">篩選與搜尋</h2>
+          <div class="toolbar">
+            <div class="field"><label for="search">搜尋</label><input id="search" placeholder="歌名 / 歌手 / 標籤 / 備註" /></div>
+            <div class="field"><label for="filterLanguage">語言</label><select id="filterLanguage"><option value="全部">全部</option><option>廣東話</option><option>普通話</option><option>英文</option><option>日文</option><option>其他</option></select></div>
+            <div class="field"><label for="filterDifficulty">難度</label><select id="filterDifficulty"><option value="全部">全部</option><option value="1">1 星</option><option value="2">2 星</option><option value="3">3 星</option><option value="4">4 星</option><option value="5">5 星</option></select></div>
+            <div class="field"><label for="filterMood">風格</label><select id="filterMood"><option value="全部">全部</option><option>抒情</option><option>快歌</option><option>經典</option><option>懷舊</option><option>勵志</option><option>深情</option><option>合唱</option><option>未分類</option></select></div>
+            <div class="field"><label for="filterOccasion">場合</label><select id="filterOccasion"><option value="全部">全部</option><option>演出</option><option>比賽</option><option>聚會</option><option>教學</option><option>暖場</option><option>壓軸</option><option>未分類</option></select></div>
+            <div class="field"><label for="sortBy">排序</label><select id="sortBy"><option value="title">歌名 A-Z</option><option value="difficultyAsc">難度低至高</option><option value="difficultyDesc">難度高至低</option><option value="recent">最近加入</option></select></div>
+          </div>
+          <div class="song-actions">
+            <button class="btn mini" id="seedBtn" type="button">加入示範歌曲</button>
+            <button class="btn mini" id="clearFiltersBtn" type="button">清除篩選</button>
+            <button class="btn mini" id="clearAllBtn" type="button">清空歌庫</button>
+          </div>
+        </div>
+
+        <div id="songList" class="catalog"></div>
+      </section>
+    </main>
+  </div>
+
+  <div class="bottom-bar">
+    <button class="btn btn-primary" type="button" id="mobileAddBtn">新增歌曲</button>
+    <button class="btn" type="button" id="mobileTopBtn">回到頂部</button>
+  </div>
+
+  <script>
+    const themeBtn=document.querySelector('[data-theme-toggle]');
+    const html=document.documentElement;
+    let theme=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';
+    function applyTheme(){html.setAttribute('data-theme',theme);themeBtn.textContent=theme==='dark'?'☀️':'🌙';}
+    applyTheme();
+    themeBtn.addEventListener('click',()=>{theme=theme==='dark'?'light':'dark';applyTheme();});
+
+    const sampleSongs=[
+      {id:crypto.randomUUID(),title:'上海灘',artist:'葉麗儀',language:'廣東話',difficulty:3,era:'70-80年代',mood:'經典',occasion:'演出',vocal:'爆發力',tags:['晚會','開場'],youtube:'https://www.youtube.com/results?search_query=%E4%B8%8A%E6%B5%B7%E7%81%98+%E4%BC%B4%E5%A5%8F',lyricsNote:'浪奔 浪流\n萬里滔滔江水永不休',notes:'氣勢型歌曲，適合正式場合。',createdAt:Date.now()-40000},
+      {id:crypto.randomUUID(),title:'月亮代表我的心',artist:'鄧麗君',language:'普通話',difficulty:2,era:'70-80年代',mood:'抒情',occasion:'聚會',vocal:'中音穩陣',tags:['經典','溫柔'],youtube:'https://www.youtube.com/results?search_query=%E6%9C%88%E4%BA%AE%E4%BB%A3%E8%A1%A8%E6%88%91%E7%9A%84%E5%BF%83+%E4%BC%B4%E5%A5%8F',lyricsNote:'你問我愛你有多深\n我愛你有幾分',notes:'穩陣、易入耳。',createdAt:Date.now()-30000},
+      {id:crypto.randomUUID(),title:'My Way',artist:'Frank Sinatra',language:'英文',difficulty:4,era:'70-80年代',mood:'勵志',occasion:'壓軸',vocal:'爆發力',tags:['英文','壓軸'],youtube:'https://www.youtube.com/results?search_query=My+Way+karaoke',lyricsNote:'And now, the end is near...',notes:'尾段情感要鋪排好。',createdAt:Date.now()-20000},
+      {id:crypto.randomUUID(),title:'李香蘭',artist:'張學友',language:'廣東話',difficulty:4,era:'90年代',mood:'深情',occasion:'比賽',vocal:'細膩感情',tags:['情歌','比賽歌'],youtube:'https://www.youtube.com/results?search_query=%E6%9D%8E%E9%A6%99%E8%98%AD+%E4%BC%B4%E5%A5%8F',lyricsNote:'紅色的街燈\n明滅了...',notes:'要控制氣息。',createdAt:Date.now()-10000}
+    ];
+
+    const storageKey='my-song-catalog-v1';
+    let songs=[];
+    function saveSongs(){try{localStorage.setItem(storageKey,JSON.stringify(songs));}catch(e){}}
+    function loadSongs(){try{const raw=localStorage.getItem(storageKey);if(raw){const data=JSON.parse(raw);if(Array.isArray(data))songs=data;}}catch(e){songs=[];}}
+    const els={form:document.getElementById('songForm'),list:document.getElementById('songList'),search:document.getElementById('search'),filterLanguage:document.getElementById('filterLanguage'),filterDifficulty:document.getElementById('filterDifficulty'),filterMood:document.getElementById('filterMood'),filterOccasion:document.getElementById('filterOccasion'),sortBy:document.getElementById('sortBy'),countAll:document.getElementById('countAll'),countFiltered:document.getElementById('countFiltered'),topLanguage:document.getElementById('topLanguage'),topMood:document.getElementById('topMood'),importFile:document.getElementById('importFile')};
+
+    function escapeHtml(str=''){return str.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+    function getDifficultyLabel(n){return({1:'1 星・容易',2:'2 星・較易',3:'3 星・中等',4:'4 星・較難',5:'5 星・挑戰'}[n])||`${n} 星`;}
+    function ytSearchUrl(song){const q=[song.title,song.artist,'伴奏 karaoke lyrics'].filter(Boolean).join(' ');return `https://www.youtube.com/results?search_query=${encodeURIComponent(q)}`;}
+    function statTop(arr,key){const counts=arr.reduce((a,s)=>{const val=s[key]||'未分類';a[val]=(a[val]||0)+1;return a;},{});return Object.entries(counts).sort((a,b)=>b[1]-a[1])[0]?.[0]||'-';}
+
+    function getFilteredSongs(){
+      const q=els.search.value.trim().toLowerCase();
+      const lang=els.filterLanguage.value; const diff=els.filterDifficulty.value; const mood=els.filterMood.value; const occ=els.filterOccasion.value;
+      let filtered=songs.filter(song=>{
+        const hay=[song.title,song.artist,song.language,song.era,song.mood,song.occasion,song.vocal,...(song.tags||[]),song.notes,song.lyricsNote].join(' ').toLowerCase();
+        const matchQ=!q||hay.includes(q);
+        const matchLang=lang==='全部'||song.language===lang;
+        const matchDiff=diff==='全部'||String(song.difficulty)===diff;
+        const matchMood=mood==='全部'||song.mood===mood;
+        const matchOcc=occ==='全部'||song.occasion===occ;
+        return matchQ&&matchLang&&matchDiff&&matchMood&&matchOcc;
+      });
+      switch(els.sortBy.value){case 'difficultyAsc':filtered.sort((a,b)=>a.difficulty-b.difficulty||a.title.localeCompare(b.title));break;case 'difficultyDesc':filtered.sort((a,b)=>b.difficulty-a.difficulty||a.title.localeCompare(b.title));break;case 'recent':filtered.sort((a,b)=>b.createdAt-a.createdAt);break;default:filtered.sort((a,b)=>a.title.localeCompare(b.title,'zh-Hant'));}
+      return filtered;
+    }
+
+    function renderStats(filtered){els.countAll.textContent=songs.length;els.countFiltered.textContent=filtered.length;els.topLanguage.textContent=statTop(songs,'language');els.topMood.textContent=statTop(songs,'mood');}
+
+    function render(){ saveSongs();
+      const filtered=getFilteredSongs(); renderStats(filtered);
+      if(!filtered.length){els.list.innerHTML='<div class="card empty"><h3>暫時搵唔到符合條件嘅歌曲</h3><p class="muted">你可以清除篩選，或者新增一首適合你嘅歌。</p></div>';return;}
+      els.list.innerHTML=filtered.map(song=>`
+        <article class="card song">
+          <div class="song-head">
+            <div>
+              <h3>${escapeHtml(song.title)}</h3>
+              <p class="muted">${escapeHtml(song.artist||'未填歌手')}</p>
+            </div>
+            <div class="chips">
+              <span class="chip ${song.language==='英文'?'lang-en':'lang-zh'}">${escapeHtml(song.language)}</span>
+              <span class="chip">${escapeHtml(getDifficultyLabel(song.difficulty))}</span>
+              <span class="chip">${escapeHtml(song.mood||'未分類')}</span>
+              <span class="chip">${escapeHtml(song.occasion||'未分類')}</span>
+            </div>
+          </div>
+          <div class="chips">
+            <span class="chip">${escapeHtml(song.era||'未分類')}</span>
+            <span class="chip">${escapeHtml(song.vocal||'未分類')}</span>
+            ${(song.tags||[]).map(tag=>`<span class="chip">${escapeHtml(tag)}</span>`).join('')}
+          </div>
+          ${song.notes?`<p><strong>備註：</strong>${escapeHtml(song.notes)}</p>`:''}
+          ${song.lyricsNote?`<div><p class="muted" style="margin-bottom:.5rem;"><strong>歌詞筆記</strong></p><div class="lyric-box">${escapeHtml(song.lyricsNote)}</div></div>`:''}
+          <div class="song-actions">
+            <a class="btn mini btn-primary" href="${escapeHtml(song.youtube||ytSearchUrl(song))}" target="_blank" rel="noopener noreferrer">開 YouTube</a>
+            <a class="btn mini" href="${escapeHtml(ytSearchUrl(song))}" target="_blank" rel="noopener noreferrer">搵伴奏 / 歌詞</a>
+            <button class="btn mini" type="button" onclick="editSong('${song.id}')">編輯</button>
+            <button class="btn mini" type="button" onclick="removeSong('${song.id}')">刪除</button>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function resetForm(){els.form.reset();document.getElementById('difficulty').value='3';document.getElementById('language').value='廣東話';['era','mood','occasion','vocal'].forEach(id=>document.getElementById(id).value='未分類');delete els.form.dataset.editingId;els.form.querySelector('button[type="submit"]').textContent='加入歌庫';}
+
+    els.form.addEventListener('submit',e=>{
+      e.preventDefault();
+      const fd=new FormData(els.form);
+      const record={id:els.form.dataset.editingId||crypto.randomUUID(),title:String(fd.get('title')||'').trim(),artist:String(fd.get('artist')||'').trim(),language:String(fd.get('language')||'廣東話'),difficulty:Number(fd.get('difficulty')||3),era:String(fd.get('era')||'未分類'),mood:String(fd.get('mood')||'未分類'),occasion:String(fd.get('occasion')||'未分類'),vocal:String(fd.get('vocal')||'未分類'),tags:String(fd.get('tags')||'').split(',').map(s=>s.trim()).filter(Boolean),youtube:String(fd.get('youtube')||'').trim(),lyricsNote:String(fd.get('lyricsNote')||'').trim(),notes:String(fd.get('notes')||'').trim(),createdAt:els.form.dataset.editingId?(songs.find(s=>s.id===els.form.dataset.editingId)?.createdAt||Date.now()):Date.now()};
+      if(!record.title)return;
+      if(els.form.dataset.editingId){songs=songs.map(song=>song.id===record.id?record:song);}else{songs.unshift(record);} resetForm(); render();
+    });
+
+    window.removeSong=function(id){if(!confirm('確定刪除呢首歌？'))return; songs=songs.filter(song=>song.id!==id); render();}
+    window.editSong=function(id){const song=songs.find(s=>s.id===id); if(!song)return; ['title','artist','language','difficulty','era','mood','occasion','vocal','youtube','lyricsNote','notes'].forEach(id=>{document.getElementById(id).value=song[id]||'';}); document.getElementById('tags').value=(song.tags||[]).join(', '); els.form.dataset.editingId=id; els.form.querySelector('button[type="submit"]').textContent='更新歌曲'; document.getElementById('formPanel').scrollIntoView({behavior:'smooth',block:'start'});}
+
+    ['search','filterLanguage','filterDifficulty','filterMood','filterOccasion','sortBy'].forEach(id=>{document.getElementById(id).addEventListener('input',render);document.getElementById(id).addEventListener('change',render);});
+    document.getElementById('clearFiltersBtn').addEventListener('click',()=>{els.search.value='';els.filterLanguage.value='全部';els.filterDifficulty.value='全部';els.filterMood.value='全部';els.filterOccasion.value='全部';els.sortBy.value='title';render();});
+    document.getElementById('seedBtn').addEventListener('click',()=>{if(songs.length&&!confirm('加入示範歌會保留現有資料，繼續？'))return; songs=[...sampleSongs,...songs]; render();});
+    document.getElementById('clearAllBtn').addEventListener('click',()=>{if(!songs.length)return; if(!confirm('確定清空全部歌庫？'))return; songs=[]; resetForm(); render();});
+    document.getElementById('exportBtn').addEventListener('click',()=>{const blob=new Blob([JSON.stringify(songs,null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='my-song-catalog.json';a.click();URL.revokeObjectURL(url);});
+    els.importFile.addEventListener('change',async e=>{const file=e.target.files?.[0]; if(!file)return; try{const text=await file.text();const data=JSON.parse(text); if(!Array.isArray(data))throw new Error('bad'); songs=data.map(item=>({id:item.id||crypto.randomUUID(),title:item.title||'',artist:item.artist||'',language:item.language||'其他',difficulty:Number(item.difficulty||3),era:item.era||'未分類',mood:item.mood||'未分類',occasion:item.occasion||'未分類',vocal:item.vocal||'未分類',tags:Array.isArray(item.tags)?item.tags:[],youtube:item.youtube||'',lyricsNote:item.lyricsNote||'',notes:item.notes||'',createdAt:Number(item.createdAt||Date.now())})).filter(item=>item.title); resetForm(); render();}catch(err){alert('匯入失敗，請確認係有效 JSON 檔案。')} e.target.value='';});
+    document.getElementById('mobileAddBtn').addEventListener('click',()=>document.getElementById('formPanel').scrollIntoView({behavior:'smooth',block:'start'}));
+    document.getElementById('mobileTopBtn').addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
+    loadSongs();
+    if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));}
+    render();
+  </script>
+</body>
+</html>
